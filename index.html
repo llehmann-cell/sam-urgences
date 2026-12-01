@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAM · MVP pré-enregistrement</title>
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.ml-1{margin-left:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-2\.5{height:.625rem}.h-4{height:1rem}.h-52{height:13rem}.h-9{height:2.25rem}.min-h-\[520px\]{min-height:520px}.min-h-screen{min-height:100vh}.w-1\/2{width:50%}.w-12{width:3rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-52{width:13rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-8{gap:2rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[40px\]{border-radius:40px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-blue-500\/40{border-color:rgba(59,130,246,.4)}.border-red-500\/60{border-color:rgba(239,68,68,.6)}.border-red-800{--tw-border-opacity:1;border-color:rgb(153 27 27/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-red-950\/40{background-color:rgba(69,10,10,.4)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/50{background-color:rgba(15,23,42,.5)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.bg-violet-500\/20{background-color:rgba(139,92,246,.2)}.bg-violet-600{--tw-bg-opacity:1;background-color:rgb(124 58 237/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-8{padding:2rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem}.pb-3,.py-3{padding-bottom:.75rem}.pt-1{padding-top:.25rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-violet-300{--tw-text-opacity:1;color:rgb(196 181 253/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:bg-violet-500:hover{--tw-bg-opacity:1;background-color:rgb(139 92 246/var(--tw-bg-opacity,1))}.focus\:border-blue-400:focus{--tw-border-opacity:1;border-color:rgb(96 165 250/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+    <div id="root"></div>
+    <script>
+const {
+  useState,
+  useEffect
+} = React;
+// =====================================================================
+// MVP · Pré-enregistrement administratif avec QR code (données fictives)
+// =====================================================================
+const encodeDossier = d => 'SAM1:' + btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+const decodeDossier = s => {
+  const t = (s || '').trim();
+  if (!t.startsWith('SAM1:')) throw new Error("Ce QR code n'est pas un dossier SAM.");
+  return JSON.parse(decodeURIComponent(escape(atob(t.slice(5)))));
+};
+const fmtHeure = ts => new Date(ts).toLocaleString('fr-FR', {
+  day: '2-digit',
+  month: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit'
+});
+const DOSSIER_VIDE = {
+  nom: '',
+  prenom: '',
+  naissance: '',
+  tel: '',
+  secu: '',
+  vitaleApp: true,
+  mutuelle: '',
+  adherent: '',
+  motif: '',
+  proche: false,
+  procheNom: ''
+};
+
+// Lecture d'un QR code à partir d'une photo (la caméra directe est bloquée dans la page)
+const lireQRDepuisPhoto = file => new Promise((resolve, reject) => {
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const max = 1600;
+    const sc = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * sc);
+    c.height = Math.round(img.height * sc);
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    const data = ctx.getImageData(0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    const r = window.jsQR ? window.jsQR(data.data, c.width, c.height) : null;
+    r ? resolve(r.data) : reject(new Error("Aucun QR code lisible sur la photo. Rapprochez-vous et réessayez."));
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    reject(new Error("Image illisible."));
+  };
+  img.src = url;
+});
+
+// Accès à l'IA (lecture des photos) : null si indisponible dans cette vue
+const useLecteurIA = () => {
+  const [lecteur, setLecteur] = useState(undefined);
+  useEffect(() => {
+    let actif = true;
+    (async () => {
+      try {
+        const s = window.claude && window.claude.use ? await window.claude.use('sample') : null;
+        let images = false;
+        if (s && s.limits) {
+          try {
+            images = !!(await s.limits()).images;
+          } catch (e) {
+            images = false;
+          }
+        }
+        if (actif) setLecteur(s && images ? s : null);
+      } catch (e) {
+        if (actif) setLecteur(null);
+      }
+    })();
+    return () => {
+      actif = false;
+    };
+  }, []);
+  return lecteur;
+};
+function QRCode({
+  texte
+}) {
+  const src = React.useMemo(() => {
+    try {
+      const q = window.qrcode(0, 'L');
+      q.addData(texte);
+      q.make();
+      return q.createDataURL(5, 2);
+    } catch (e) {
+      return '';
+    }
+  }, [texte]);
+  return src ? /*#__PURE__*/React.createElement("img", {
+    src: src,
+    alt: "QR code du dossier SAM",
+    className: "w-52 h-52 mx-auto bg-white p-2 rounded-xl",
+    style: {
+      imageRendering: 'pixelated'
+    }
+  }) : /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-red-300 text-center"
+  }, "QR code indisponible : utilisez \xAB Copier le code \xBB.");
+}
+const Champ = ({
+  label,
+  children,
+  aide
+}) => /*#__PURE__*/React.createElement("label", {
+  className: "block text-left"
+}, /*#__PURE__*/React.createElement("span", {
+  className: "text-[11px] font-semibold text-slate-300"
+}, label), children, aide && /*#__PURE__*/React.createElement("span", {
+  className: "block text-[10px] text-slate-500 mt-0.5"
+}, aide));
+const inputCls = "mt-1 w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-400";
+
+// ------------------------- Écran patient -------------------------
+function EcranPatient({
+  onEnvoyer,
+  cadre = true
+}) {
+  const lecteur = useLecteurIA();
+  const [etape, setEtape] = useState('accueil'); // accueil, securite, urgence, documents, formulaire, qr
+  const [f, setF] = useState(DOSSIER_VIDE);
+  const [photos, setPhotos] = useState({
+    id: null,
+    mut: null
+  });
+  const [ia, setIa] = useState({
+    etat: 'repos',
+    message: '',
+    champs: []
+  });
+  const [consent, setConsent] = useState(false);
+  const [dossier, setDossier] = useState(null);
+  const [copie, setCopie] = useState('');
+  const maj = k => e => setF({
+    ...f,
+    [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value
+  });
+  const lireDocuments = async () => {
+    if (!lecteur) return;
+    setIa({
+      etat: 'lecture',
+      message: '',
+      champs: []
+    });
+    try {
+      const images = [photos.id, photos.mut].filter(Boolean);
+      const ordre = [photos.id && "une pièce d'identité", photos.mut && "une carte de mutuelle (complémentaire santé)"].filter(Boolean).join(', puis ');
+      const consigne = `Tu lis des documents administratifs français pour pré-remplir un dossier d'accueil aux urgences. Les images sont, dans l'ordre : ${ordre}. Recopie uniquement ce qui est écrit, sans rien deviner ni compléter. Réponds par un seul objet JSON, sans texte autour, avec exactement ces clés : "nom", "prenom", "naissance" (format JJ/MM/AAAA), "mutuelle" (nom de l'organisme complémentaire), "adherent" (numéro d'adhérent ou de contrat). Mets null pour toute valeur absente ou illisible.`;
+      const r = await lecteur(consigne, {
+        images,
+        modelTier: 'quick'
+      });
+      const m = (r && r.text ? r.text : '').match(/\{[\s\S]*\}/);
+      if (!m) throw new Error('illisible');
+      const j = JSON.parse(m[0]);
+      const cles = ['nom', 'prenom', 'naissance', 'mutuelle', 'adherent'];
+      const lus = cles.filter(k => typeof j[k] === 'string' && j[k].trim());
+      setF(prev => {
+        const n = {
+          ...prev
+        };
+        lus.forEach(k => {
+          n[k] = j[k].trim();
+        });
+        return n;
+      });
+      setIa({
+        etat: 'ok',
+        message: lus.length ? `${lus.length} champ(s) remplis par l'IA : vérifiez-les.` : "L'IA n'a rien pu lire : remplissez à la main.",
+        champs: lus
+      });
+      setEtape('formulaire');
+    } catch (e) {
+      const msg = e && e.code === 'not_granted' ? "Lecture par l'IA refusée : remplissez à la main." : e && e.code === 'rate_limited' ? "Trop de demandes : réessayez dans un instant ou remplissez à la main." : "L'IA n'a pas pu lire les photos. Prenez-les plus nettes ou remplissez à la main.";
+      setIa({
+        etat: 'erreur',
+        message: msg,
+        champs: []
+      });
+    }
+  };
+  const valide = f.nom.trim() && f.prenom.trim() && f.naissance.trim() && f.motif.trim() && consent;
+  const genererQR = () => {
+    const now = Date.now();
+    const d = {
+      v: 1,
+      id: 'SAM-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+      cree: now,
+      exp: now + 24 * 3600 * 1000,
+      ...f
+    };
+    setDossier(d);
+    setEtape('qr');
+    setCopie('');
+  };
+  const recommencer = () => {
+    setEtape('accueil');
+    setF(DOSSIER_VIDE);
+    setPhotos({
+      id: null,
+      mut: null
+    });
+    setIa({
+      etat: 'repos',
+      message: '',
+      champs: []
+    });
+    setConsent(false);
+    setDossier(null);
+  };
+  const copierCode = async () => {
+    try {
+      await navigator.clipboard.writeText(encodeDossier(dossier));
+      setCopie('Code copié.');
+    } catch (e) {
+      setCopie("Copie impossible ici : utilisez « Envoyer à l'écran d'accueil ».");
+    }
+  };
+  const marqueIA = k => ia.champs.includes(k) ? /*#__PURE__*/React.createElement("span", {
+    className: "ml-1 text-[9px] font-bold text-violet-300 bg-violet-500/20 px-1.5 py-0.5 rounded"
+  }, "lu par l'IA") : null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: cadre ? "bg-slate-950 p-4 rounded-[40px] border-4 border-slate-700 shadow-2xl max-w-sm mx-auto w-full" : "max-w-md mx-auto w-full"
+  }, cadre && /*#__PURE__*/React.createElement("div", {
+    className: "w-20 h-4 bg-slate-800 rounded-full mx-auto mb-4"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "bg-slate-900 rounded-3xl p-5 min-h-[520px] flex flex-col border border-slate-800"
+  }, etape === 'accueil' && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4 text-center my-auto"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center font-bold text-white mx-auto text-sm"
+  }, "SAM"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-lg font-bold text-white"
+  }, "Pr\xE9parez votre dossier avant d'arriver aux urgences"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-slate-400"
+  }, "2 minutes. \xC0 l'accueil, un simple scan : plus rien \xE0 remplir."), /*#__PURE__*/React.createElement("label", {
+    className: "flex items-center justify-center gap-2 text-xs text-slate-300"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: f.proche,
+    onChange: maj('proche')
+  }), " Je remplis pour un proche"), f.proche && /*#__PURE__*/React.createElement("input", {
+    className: inputCls,
+    placeholder: "Votre nom (le proche qui remplit)",
+    value: f.procheNom,
+    onChange: maj('procheNom')
+  }), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setEtape('securite'),
+    className: "w-full py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-sm font-bold"
+  }, "Commencer")), etape === 'securite' && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3 my-auto"
+  }, /*#__PURE__*/React.createElement("h4", {
+    className: "text-xs font-bold text-red-400 uppercase"
+  }, "\xC9tape 1 \xB7 S\xE9curit\xE9"), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm font-bold text-white"
+  }, f.proche ? 'La personne présente-t-elle' : 'Présentez-vous', " l'un de ces signes ?"), /*#__PURE__*/React.createElement("div", {
+    className: "text-xs text-slate-300 bg-red-950/40 border border-red-800 p-3 rounded-lg space-y-1"
+  }, /*#__PURE__*/React.createElement("p", null, "\u2022 Perte de connaissance, paralysie, difficult\xE9 \xE0 parler"), /*#__PURE__*/React.createElement("p", null, "\u2022 Douleur thoracique intense"), /*#__PURE__*/React.createElement("p", null, "\u2022 Grande difficult\xE9 \xE0 respirer"), /*#__PURE__*/React.createElement("p", null, "\u2022 Saignement abondant qui ne s'arr\xEAte pas")), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 gap-2 pt-1"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => setEtape('urgence'),
+    className: "py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-lg text-xs font-bold"
+  }, "OUI"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setEtape('documents'),
+    className: "py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-semibold"
+  }, "NON"))), etape === 'urgence' && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4 text-center my-auto"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "p-4 bg-red-600 text-white rounded-xl font-bold"
+  }, "Appelez imm\xE9diatement le 15 ou le 112"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-slate-300"
+  }, "SAM s'arr\xEAte ici : une urgence vitale ne passe pas par un formulaire."), /*#__PURE__*/React.createElement("button", {
+    onClick: recommencer,
+    className: "text-xs text-blue-400 underline"
+  }, "Retour")), etape === 'documents' && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3"
+  }, /*#__PURE__*/React.createElement("h4", {
+    className: "text-xs font-bold text-blue-400 uppercase"
+  }, "\xC9tape 2 \xB7 Vos papiers"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-slate-400"
+  }, "Prenez en photo la pi\xE8ce d'identit\xE9 et la carte de mutuelle. ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-amber-300"
+  }, "D\xE9mo : uniquement des documents fictifs (sp\xE9cimens).")), /*#__PURE__*/React.createElement(Champ, {
+    label: "Pi\xE8ce d'identit\xE9",
+    aide: photos.id ? photos.id.name : 'Carte d\'identité, passeport ou titre de séjour'
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "file",
+    accept: "image/*",
+    capture: "environment",
+    className: "mt-1 block w-full text-xs text-slate-300",
+    onChange: e => setPhotos({
+      ...photos,
+      id: e.target.files[0] || null
+    })
+  })), /*#__PURE__*/React.createElement(Champ, {
+    label: "Carte de mutuelle",
+    aide: photos.mut ? photos.mut.name : 'Facultatif'
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "file",
+    accept: "image/*",
+    capture: "environment",
+    className: "mt-1 block w-full text-xs text-slate-300",
+    onChange: e => setPhotos({
+      ...photos,
+      mut: e.target.files[0] || null
+    })
+  })), lecteur === undefined && /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] text-slate-500"
+  }, "Connexion \xE0 l'IA\u2026"), lecteur === null && /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] text-slate-500"
+  }, "Lecture par l'IA indisponible ici : remplissez \xE0 la main."), lecteur && /*#__PURE__*/React.createElement("button", {
+    disabled: !(photos.id || photos.mut) || ia.etat === 'lecture',
+    onClick: lireDocuments,
+    className: "w-full py-2.5 bg-violet-600 hover:bg-violet-500 disabled:opacity-40 text-white rounded-lg text-xs font-bold"
+  }, ia.etat === 'lecture' ? "L'IA lit vos papiers…" : "Lire mes papiers avec l'IA"), ia.etat === 'erreur' && /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] text-red-300"
+  }, ia.message), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setEtape('formulaire'),
+    className: "w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs"
+  }, "Remplir \xE0 la main")), etape === 'formulaire' && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-2.5"
+  }, /*#__PURE__*/React.createElement("h4", {
+    className: "text-xs font-bold text-blue-400 uppercase"
+  }, "\xC9tape 3 \xB7 V\xE9rifiez votre dossier"), ia.message && /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] text-violet-300"
+  }, ia.message), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 gap-2"
+  }, /*#__PURE__*/React.createElement(Champ, {
+    label: /*#__PURE__*/React.createElement(React.Fragment, null, "Nom ", marqueIA('nom'))
+  }, /*#__PURE__*/React.createElement("input", {
+    className: inputCls,
+    value: f.nom,
+    onChange: maj('nom')
+  })), /*#__PURE__*/React.createElement(Champ, {
+    label: /*#__PURE__*/React.createElement(React.Fragment, null, "Pr\xE9nom ", marqueIA('prenom'))
+  }, /*#__PURE__*/React.createElement("input", {
+    className: inputCls,
+    value: f.prenom,
+    onChange: maj('prenom')
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 gap-2"
+  }, /*#__PURE__*/React.createElement(Champ, {
+    label: /*#__PURE__*/React.createElement(React.Fragment, null, "Naissance ", marqueIA('naissance'))
+  }, /*#__PURE__*/React.createElement("input", {
+    className: inputCls,
+    placeholder: "JJ/MM/AAAA",
+    value: f.naissance,
+    onChange: maj('naissance')
+  })), /*#__PURE__*/React.createElement(Champ, {
+    label: "T\xE9l\xE9phone"
+  }, /*#__PURE__*/React.createElement("input", {
+    className: inputCls,
+    inputMode: "tel",
+    value: f.tel,
+    onChange: maj('tel')
+  }))), /*#__PURE__*/React.createElement("label", {
+    className: "flex items-center gap-2 text-[11px] text-slate-300"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: f.vitaleApp,
+    onChange: maj('vitaleApp')
+  }), " Je montrerai mon appli carte Vitale (ou ma carte) \xE0 l'accueil"), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 gap-2"
+  }, /*#__PURE__*/React.createElement(Champ, {
+    label: /*#__PURE__*/React.createElement(React.Fragment, null, "Mutuelle ", marqueIA('mutuelle'))
+  }, /*#__PURE__*/React.createElement("input", {
+    className: inputCls,
+    value: f.mutuelle,
+    onChange: maj('mutuelle')
+  })), /*#__PURE__*/React.createElement(Champ, {
+    label: /*#__PURE__*/React.createElement(React.Fragment, null, "N\xB0 adh\xE9rent ", marqueIA('adherent'))
+  }, /*#__PURE__*/React.createElement("input", {
+    className: inputCls,
+    value: f.adherent,
+    onChange: maj('adherent')
+  }))), /*#__PURE__*/React.createElement(Champ, {
+    label: "Pourquoi venez-vous ? (une phrase)",
+    aide: "Transmis tel quel \xE0 l'accueil. SAM ne fait aucun tri m\xE9dical."
+  }, /*#__PURE__*/React.createElement("textarea", {
+    className: inputCls,
+    rows: "2",
+    maxLength: "200",
+    value: f.motif,
+    onChange: maj('motif'),
+    placeholder: "Ex. : je me suis coup\xE9 l'index en cuisinant"
+  })), /*#__PURE__*/React.createElement("label", {
+    className: "flex items-start gap-2 text-[10px] text-slate-400"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    className: "mt-0.5",
+    checked: consent,
+    onChange: e => setConsent(e.target.checked)
+  }), "J'accepte que ces informations soient transmises \xE0 l'accueil des urgences. Le code expire dans 24 h."), /*#__PURE__*/React.createElement("button", {
+    disabled: !valide,
+    onClick: genererQR,
+    className: "w-full py-2.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white rounded-lg text-xs font-bold"
+  }, "Obtenir mon QR code"), !valide && /*#__PURE__*/React.createElement("p", {
+    className: "text-[10px] text-slate-500 text-center"
+  }, "Nom, pr\xE9nom, naissance, motif et accord obligatoires.")), etape === 'qr' && dossier && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3 text-center my-auto"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "inline-block px-3 py-1 bg-emerald-500/20 rounded-full text-emerald-400 font-bold text-xs"
+  }, "Dossier pr\xEAt \xB7 ", dossier.id), /*#__PURE__*/React.createElement(QRCode, {
+    texte: encodeDossier(dossier)
+  }), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-slate-300"
+  }, "Montrez ce code \xE0 l'accueil, avec votre appli carte Vitale."), /*#__PURE__*/React.createElement("p", {
+    className: "text-[10px] text-slate-500"
+  }, "Valable jusqu'au ", fmtHeure(dossier.exp)), onEnvoyer && /*#__PURE__*/React.createElement("button", {
+    onClick: () => onEnvoyer(encodeDossier(dossier)),
+    className: "w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold"
+  }, "D\xE9mo : envoyer \xE0 l'\xE9cran d'accueil \u2192"), /*#__PURE__*/React.createElement("div", {
+    className: "flex gap-2 justify-center"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: copierCode,
+    className: "text-xs text-blue-400 underline"
+  }, "Copier le code"), /*#__PURE__*/React.createElement("button", {
+    onClick: recommencer,
+    className: "text-xs text-slate-400 underline"
+  }, "Nouveau dossier")), copie && /*#__PURE__*/React.createElement("p", {
+    className: "text-[10px] text-slate-400"
+  }, copie))));
+}
+
+// ------------------------- Écran accueil (agent) -------------------------
+function EcranAccueil({
+  codeRecu
+}) {
+  const [dossier, setDossier] = useState(null);
+  const [erreur, setErreur] = useState('');
+  const [duree, setDuree] = useState(null);
+  const [code, setCode] = useState('');
+  const [verifs, setVerifs] = useState({
+    identite: false,
+    vitale: false
+  });
+  const [edition, setEdition] = useState(false);
+  const [valides, setValides] = useState([]);
+  const ouvrir = (texte, t0) => {
+    try {
+      const d = decodeDossier(texte);
+      setDossier(d);
+      setErreur('');
+      setEdition(false);
+      setVerifs({
+        identite: false,
+        vitale: false
+      });
+      setDuree(Math.max(1, Math.round(performance.now() - t0)));
+    } catch (e) {
+      setDossier(null);
+      setErreur(e.message || 'Code illisible.');
+    }
+  };
+  useEffect(() => {
+    if (codeRecu) ouvrir(codeRecu.texte, codeRecu.t0);
+  }, [codeRecu]);
+  const scanner = async e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const t0 = performance.now();
+    try {
+      ouvrir(await lireQRDepuisPhoto(file), t0);
+    } catch (err) {
+      setErreur(err.message);
+    }
+  };
+  const expire = dossier && dossier.exp < Date.now();
+  const majD = k => e => setDossier({
+    ...dossier,
+    [k]: e.target.value
+  });
+  const valider = () => {
+    setValides([{
+      id: dossier.id,
+      nom: `${dossier.prenom} ${dossier.nom}`,
+      heure: Date.now()
+    }, ...valides]);
+    setDossier(null);
+    setDuree(null);
+  };
+  const Ligne = ({
+    k,
+    label
+  }) => /*#__PURE__*/React.createElement("div", {
+    className: "flex justify-between gap-3 py-1 border-b border-slate-800 text-xs"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-slate-400"
+  }, label), edition && k ? /*#__PURE__*/React.createElement("input", {
+    className: "bg-slate-800 border border-slate-700 rounded px-2 py-0.5 text-white text-xs w-1/2",
+    value: dossier[k] || '',
+    onChange: majD(k)
+  }) : /*#__PURE__*/React.createElement("span", {
+    className: "text-white font-semibold text-right"
+  }, (k ? dossier[k] : '') || '—'));
+  return /*#__PURE__*/React.createElement("div", {
+    className: "bg-slate-800 p-5 rounded-2xl border border-slate-700 space-y-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex justify-between items-center border-b border-slate-700 pb-3"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "text-base font-bold text-white flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "w-2.5 h-2.5 bg-emerald-500 rounded-full"
+  }), "Accueil des urgences"), /*#__PURE__*/React.createElement("span", {
+    className: "text-xs bg-slate-700 text-slate-300 px-2 py-1 rounded"
+  }, "Poste accueil n\xB0 1")), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-2"
+  }, /*#__PURE__*/React.createElement("label", {
+    className: "cursor-pointer py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold text-center"
+  }, "Scanner un QR code (photo)", /*#__PURE__*/React.createElement("input", {
+    type: "file",
+    accept: "image/*",
+    capture: "environment",
+    className: "hidden",
+    onChange: scanner
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex gap-1"
+  }, /*#__PURE__*/React.createElement("input", {
+    className: "flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 text-xs text-white",
+    placeholder: "ou coller le code SAM1:\u2026",
+    value: code,
+    onChange: e => setCode(e.target.value)
+  }), /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      ouvrir(code, performance.now());
+      setCode('');
+    },
+    className: "px-3 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs"
+  }, "OK"))), erreur && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-red-300"
+  }, erreur), !dossier && !erreur && /*#__PURE__*/React.createElement("div", {
+    className: "bg-slate-900/50 p-8 rounded-xl border border-dashed border-slate-700 text-center text-xs text-slate-500"
+  }, "En attente d'un QR code patient\u2026"), dossier && /*#__PURE__*/React.createElement("div", {
+    className: `bg-slate-900 p-4 rounded-xl border ${expire ? 'border-red-500/60' : 'border-blue-500/40'} space-y-2`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex justify-between items-center"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm font-bold text-white"
+  }, dossier.prenom, " ", dossier.nom), /*#__PURE__*/React.createElement("span", {
+    className: "text-[10px] text-emerald-400"
+  }, duree !== null ? `Dossier affiché en ${duree < 1000 ? duree + ' ms' : (duree / 1000).toFixed(1) + ' s'}` : '')), expire && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-red-300 font-semibold"
+  }, "Code expir\xE9 : refaire le dossier au guichet."), dossier.proche && /*#__PURE__*/React.createElement("p", {
+    className: "text-[11px] text-amber-300"
+  }, "Rempli par un proche", dossier.procheNom ? ` : ${dossier.procheNom}` : ''), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Ligne, {
+    k: "nom",
+    label: "Nom"
+  }), /*#__PURE__*/React.createElement(Ligne, {
+    k: "prenom",
+    label: "Pr\xE9nom"
+  }), /*#__PURE__*/React.createElement(Ligne, {
+    k: "naissance",
+    label: "Date de naissance"
+  }), /*#__PURE__*/React.createElement(Ligne, {
+    k: "tel",
+    label: "T\xE9l\xE9phone"
+  }), /*#__PURE__*/React.createElement(Ligne, {
+    k: "mutuelle",
+    label: "Mutuelle"
+  }), /*#__PURE__*/React.createElement(Ligne, {
+    k: "adherent",
+    label: "N\xB0 adh\xE9rent"
+  }), /*#__PURE__*/React.createElement(Ligne, {
+    k: "motif",
+    label: "Motif (d\xE9clar\xE9, non analys\xE9)"
+  })), /*#__PURE__*/React.createElement("p", {
+    className: "text-[10px] text-slate-500"
+  }, "Dossier ", dossier.id, " \xB7 cr\xE9\xE9 le ", fmtHeure(dossier.cree), " \xB7 ", dossier.vitaleApp ? 'le patient présentera son appli carte Vitale' : 'carte Vitale à présenter'), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-1 pt-1"
+  }, /*#__PURE__*/React.createElement("label", {
+    className: "flex items-center gap-2 text-xs text-slate-300"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: verifs.identite,
+    onChange: e => setVerifs({
+      ...verifs,
+      identite: e.target.checked
+    })
+  }), " Pi\xE8ce d'identit\xE9 vue"), /*#__PURE__*/React.createElement("label", {
+    className: "flex items-center gap-2 text-xs text-slate-300"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: verifs.vitale,
+    onChange: e => setVerifs({
+      ...verifs,
+      vitale: e.target.checked
+    })
+  }), " Carte Vitale lue sur le poste (carte ou appli)")), /*#__PURE__*/React.createElement("div", {
+    className: "flex gap-2 pt-1"
+  }, /*#__PURE__*/React.createElement("button", {
+    disabled: expire || !verifs.identite || !verifs.vitale,
+    onClick: valider,
+    className: "flex-1 py-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white rounded text-xs font-bold"
+  }, "Valider l'enregistrement"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setEdition(!edition),
+    className: "px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs"
+  }, edition ? 'Terminer' : 'Corriger')), /*#__PURE__*/React.createElement("p", {
+    className: "text-[10px] text-slate-500"
+  }, "Aucun tri, aucune priorit\xE9 : l'infirmier d'orientation d\xE9cide.")), valides.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "text-xs"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-slate-400 mb-1"
+  }, "Enregistr\xE9s sur ce poste : ", valides.length), valides.slice(0, 4).map(v => /*#__PURE__*/React.createElement("p", {
+    key: v.id + v.heure,
+    className: "text-slate-300"
+  }, "\u2713 ", v.nom, " \xB7 ", v.id, " \xB7 ", fmtHeure(v.heure)))));
+}
+
+// ------------------------- Application MVP autonome -------------------------
+const VUES = [{
+  id: 'demo',
+  label: 'Démo (les deux écrans)'
+}, {
+  id: 'patient',
+  label: 'Patient'
+}, {
+  id: 'accueil',
+  label: 'Accueil des urgences'
+}];
+const vueDepuisHash = () => {
+  const h = (location.hash || '').slice(1);
+  return VUES.some(v => v.id === h) ? h : 'demo';
+};
+function App() {
+  const [vue, setVue] = useState(vueDepuisHash());
+  const [codeRecu, setCodeRecu] = useState(null);
+  useEffect(() => {
+    const f = () => setVue(vueDepuisHash());
+    window.addEventListener('hashchange', f);
+    return () => window.removeEventListener('hashchange', f);
+  }, []);
+  const aller = id => {
+    location.hash = id;
+    setVue(id);
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "min-h-screen flex flex-col"
+  }, /*#__PURE__*/React.createElement("header", {
+    className: "bg-slate-950 border-b border-slate-800 px-4 sm:px-6 py-3 flex flex-wrap gap-3 justify-between items-center"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center font-black text-white"
+  }, "S"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", {
+    className: "font-bold text-white text-base leading-none"
+  }, "SAM \xB7 Pr\xE9-enregistrement aux urgences"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-slate-400 mt-1"
+  }, "MVP \xB7 pr\xE9parer son dossier avant d'arriver, un scan \xE0 l'accueil"))), /*#__PURE__*/React.createElement("nav", {
+    className: "flex flex-wrap gap-2"
+  }, VUES.map(v => /*#__PURE__*/React.createElement("button", {
+    key: v.id,
+    onClick: () => aller(v.id),
+    className: `px-3 py-2 rounded-lg text-xs font-semibold transition ${vue === v.id ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`
+  }, v.label)))), /*#__PURE__*/React.createElement("div", {
+    className: "max-w-6xl mx-auto w-full px-4 sm:px-6 pt-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-2 text-xs text-amber-200"
+  }, "Donn\xE9es fictives uniquement : ne saisissez jamais de vraies donn\xE9es de sant\xE9 ni de vrais papiers.")), /*#__PURE__*/React.createElement("main", {
+    className: "flex-1 max-w-6xl mx-auto w-full p-4 sm:p-6"
+  }, vue === 'demo' && /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 md:grid-cols-2 gap-8 items-start"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "text-xs font-bold text-slate-400 uppercase mb-2 text-center"
+  }, "T\xE9l\xE9phone du patient (ou de son proche)"), /*#__PURE__*/React.createElement(EcranPatient, {
+    onEnvoyer: texte => setCodeRecu({
+      texte,
+      t0: performance.now()
+    })
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "text-xs font-bold text-slate-400 uppercase mb-2 text-center"
+  }, "\xC9cran de l'agent d'accueil"), /*#__PURE__*/React.createElement(EcranAccueil, {
+    codeRecu: codeRecu
+  }))), vue === 'patient' && /*#__PURE__*/React.createElement(EcranPatient, {
+    cadre: false
+  }), vue === 'accueil' && /*#__PURE__*/React.createElement("div", {
+    className: "max-w-2xl mx-auto"
+  }, /*#__PURE__*/React.createElement(EcranAccueil, {
+    codeRecu: null
+  }))), /*#__PURE__*/React.createElement("footer", {
+    className: "border-t border-slate-800 px-6 py-3 text-xs text-slate-500 flex flex-wrap gap-2 justify-between"
+  }, /*#__PURE__*/React.createElement("span", null, "SAM \xB7 Startup Week Eugenia School \xB7 MVP jour 2"), /*#__PURE__*/React.createElement("span", null, "Aucun tri m\xE9dical : l'infirmier d'orientation d\xE9cide.")));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));
+</script>
+</body>
+</html>
